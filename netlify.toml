@@ -1,0 +1,21 @@
+[[redirects]]
+  from = "/instagram"
+  to = "/instagram.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/x"
+  to = "/x.html"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sveriges Snyggaste</title>
+<meta name="description" content="Sveriges Snyggaste på Instagram och X.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sveriges Snyggaste">
+<meta property="og:description" content="Sveriges Snyggaste på Instagram och X.">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#cdb189">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="image" href="/logo.webp">
+<style>
+@font-face { font-family:'Inter'; src:url('/body.woff2') format('woff2'); font-weight:600; font-display:swap; }
+:root { --ink:#1d1108; }
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body {
+  min-height:100vh; min-height:100dvh; overflow-x:hidden;
+  font-family:-apple-system, BlinkMacSystemFont, 'Inter', sans-serif; font-weight:600; color:var(--ink); background:#cdb189;
+  -webkit-text-size-adjust:100%; touch-action:manipulation;
+}
+/* Mönstrets storlek: ändra 75px 48px här och i .card::before (behåll proportionen 25:16) */
+.bg { position:fixed; inset:0; background:#cdb189 url('/monster.webp') 50% 50% / 75px 48px; }
+main {
+  position:relative; min-height:100vh; min-height:100dvh;
+  display:flex; align-items:center; justify-content:center;
+  padding:max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+}
+.card { position:relative; width:100%; max-width:430px; padding:44px 22px 22px; }
+
+/* ---------- GLAS ---------- */
+/* Oskärpan är en färdig bild av mönstret (glas.webp): ser likadan ut i alla webbläsare och är lätt för mobilen.
+   Glaset ligger i egna lager (::before) så att knapparna kan bryta ljuset ovanpå panelen */
+.card, .btn { isolation:auto; }
+.card::before, .btn::before {
+  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+}
+.card { border-radius:44px; }
+.card::before {
+  background:linear-gradient(155deg, rgba(255,255,255,.50) 0%, rgba(255,250,240,.26) 45%, rgba(255,250,240,.38) 100%), url('/glas.webp') 50% 50% / 75px 48px;
+  box-shadow:0 26px 60px -14px rgba(60,34,10,.50), 0 3px 12px rgba(60,34,10,.16),
+    inset 0 0 22px rgba(255,255,255,.42), inset 0 -14px 26px -16px rgba(255,255,255,.75);
+}
+/* Ljuskanten: starkast uppe till vänster och nere till höger, som på riktigt glas */
+.card::after, .btn::after {
+  content:''; position:absolute; inset:0; border-radius:inherit; padding:1.5px; pointer-events:none;
+  background:linear-gradient(135deg, #fff 0%, rgba(255,255,255,.75) 18%, rgba(255,255,255,.12) 42%, rgba(120,78,36,.18) 58%, rgba(255,255,255,.7) 84%, #fff 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+h1 { position:relative; line-height:0; margin:0 8px 40px; }
+.logo { display:block; width:100%; height:auto; filter:drop-shadow(0 6px 10px rgba(60,34,10,.22)); }
+.btns { position:relative; display:flex; flex-direction:column; gap:12px; }
+.btn {
+  position:relative; display:flex; align-items:center; justify-content:center;
+  min-height:66px; padding:0 24px; border-radius:33px;
+  font-size:1.06rem; letter-spacing:.055em; text-transform:uppercase; text-decoration:none; color:var(--ink);
+  transition:transform .38s cubic-bezier(.3,1.7,.5,1);
+}
+.btn span { position:relative; }
+.btn::before {
+  background:linear-gradient(180deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.26) 48%, rgba(255,255,255,.44) 100%);
+  box-shadow:0 10px 22px -8px rgba(60,34,10,.38), 0 1px 3px rgba(60,34,10,.16),
+    inset 0 2px 5px rgba(255,255,255,.9), inset 0 -9px 14px -8px rgba(255,255,255,.85), inset 0 0 16px rgba(255,255,255,.35);
+  transition:background-color .25s ease;
+}
+/* Tryck: glaset sväller och lyser upp */
+.btn:active { transform:scale(1.035); }
+.btn:active::before { background-color:rgba(255,255,255,.5); }
+.btn:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+@media (hover:hover) { .btn:hover::before { background-color:rgba(255,255,255,.32); } }
+@media (max-width:350px) { .card { padding:36px 16px 16px; border-radius:40px; } h1 { margin-bottom:30px; } .btn { min-height:60px; } }
+@media (max-height:440px) { .card { padding-top:28px; max-width:380px; } h1 { margin-bottom:22px; } .btn { min-height:54px; } }
+@media (prefers-reduced-motion:reduce) { .btn { transition:none; } .btn:active { transform:none; } }
+@media (prefers-reduced-transparency:reduce) { .card::before { background:#f3e8d3; } .btn::before { background:#fffaf0; } }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<main>
+  <div class="card">
+    <h1><img class="logo" src="/logo.webp" alt="Sveriges Snyggaste" width="960" height="402" fetchpriority="high"></h1>
+    <nav class="btns" aria-label="Länkar">
+      <a class="btn" href="/instagram" target="_blank" rel="noopener"><span>Instagram</span></a>
+      <a class="btn" href="/x" target="_blank" rel="noopener"><span>X / Twitter</span></a>
+    </nav>
+  </div>
+</main>
+</body>
+</html>
